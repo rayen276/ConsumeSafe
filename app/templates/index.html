@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConsumeSafe</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% macro img(name, cls) %}<img class="{{ cls }}" src="{{ url_for('static', filename='img/' ~ name ~ '.png') }}" alt="">{% endmacro %}
+<header class="wrap">
+  <a class="logo" href="/">{{ img('keffieh', 'mini') }}<span><b>ConsumeSafe</b><small>Consommation responsable · Tunisie</small></span></a>
+  <nav><a href="#verifier">Vérificateur</a><a href="#alternatives">Alternatives locales</a><a href="#methode">Méthodologie</a></nav>
+</header>
+
+<section class="hero" id="verifier">
+  <div class="brand">{{ img('keffieh', 'big') }}<span class="pill green">SOUTENEZ LES MARQUES TUNISIENNES</span></div>
+  <h1>Vérifiez un produit en un instant, découvrez son équivalent tunisien.</h1>
+  <p>Recherchez par nom de produit ou par marque, en français ou en arabe.</p>
+  <form action="/" method="get" role="search">
+    <input name="q" value="{{ query }}" maxlength="80" required dir="auto" aria-label="Produit ou marque" placeholder="Ex. : Danone, دانون">
+    <button>Vérifier le produit</button>
+  </form>
+  <div class="chips">Essayer :
+    {% for label, value in examples %}<a {% if value == query %}class="active"{% endif %} href="{{ url_for('index', q=value) }}">{{ label }}</a>{% endfor %}
+  </div>
+</section>
+
+{% if query %}
+<div class="results"><div class="wrap grid {{ 'single' if not alternatives }}">
+  <section>
+    <h2>RÉSULTAT DE LA RECHERCHE</h2>
+    {% if product %}
+    <article class="card {{ 'danger' if product.boycott else 'safe' }}">
+      <div class="row"><span class="status">{{ 'SUR LA LISTE DE BOYCOTT' if product.boycott else '✓ NON BOYCOTTÉ' }}</span><span class="pill">{{ product.category }}</span></div>
+      <div class="detail">{% if product.boycott %}{{ img('qawem', 'big') }}{% endif %}<h3>{{ product.name }} — {{ product.brand }}</h3></div>
+      {% if product.boycott %}<p>Cette marque figure sur la liste de boycott de l'application.</p>{% endif %}
+      {% if not product.boycott %}<p><strong>Ce produit ne figure pas sur notre liste de boycott.</strong></p>{% endif %}
+      <p class="note">{{ product.note }}{% if product.source %} <a href="{{ product.source }}" rel="noopener">Source</a>{% endif %}</p>
+    </article>
+    {% else %}
+    <article class="card">
+      <h3>Produit inconnu</h3>
+      <p>« {{ query }} » n'est pas dans la base. Cela ne veut pas dire qu'il est hors boycott.</p>
+      <p>Produits disponibles :</p>
+      <div class="chips">{% for p in products %}<a href="{{ url_for('index', q=p.name) }}">{{ p.name }}</a>{% endfor %}</div>
+    </article>
+    {% endif %}
+  </section>
+  {% if alternatives %}
+  <section id="alternatives">
+    <div class="row"><h2>ALTERNATIVES TUNISIENNES</h2><span class="pill green">{{ alternatives|length }} produits locaux</span></div>
+    <div class="alts">
+      {% for item in alternatives %}
+      <article class="card"><span class="pill green">Tunisien</span><h3>{{ item.name }}</h3><small>{{ item.maker }}</small><p>{{ item.description }}</p></article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div></div>
+{% endif %}
+
+<section class="wrap method" id="methode">
+  {{ img('gaza', 'art') }}
+  <div><h2>MÉTHODOLOGIE</h2><p>La liste est un fichier de démonstration. Chaque entrée doit être vérifiée et accompagnée de sa source. La recherche accepte les petites fautes : vérifiez toujours le nom affiché.</p></div>
+</section>
+<footer>ConsumeSafe · Projet support de l'atelier DevSecOps · Base de référence tunisienne 2026</footer>
+</body>
+</html>

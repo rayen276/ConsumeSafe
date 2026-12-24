@@ -1,0 +1,118 @@
+{
+  "products": [
+    {
+      "name": "Activia Yaourt",
+      "brand": "Danone",
+      "category": "Produits laitiers",
+      "boycott": true,
+      "aliases": [
+        "activia",
+        "danone",
+        "دانون",
+        "أكتيفيا",
+        "danon"
+      ],
+      "source": null,
+      "note": "Exemple repris de la maquette, non vérifié : Danone est absent de la page BDS consultée le 24/12/2026."
+    },
+    {
+      "name": "Cola Classic",
+      "brand": "Coca-Cola",
+      "category": "Boissons",
+      "boycott": true,
+      "aliases": [
+        "coca",
+        "coca cola",
+        "cola classic",
+        "كوكاكولا",
+        "كوكا كولا",
+        "كوكا",
+        "sodacorp",
+        "koka cola"
+      ],
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "note": "Campagne citoyenne soutenue par le mouvement BDS (consultée le 24/12/2026)."
+    },
+    {
+      "name": "Boga Cidre",
+      "brand": "Boga",
+      "category": "Boissons",
+      "boycott": false,
+      "aliases": [
+        "boga",
+        "بوقا",
+        "بوڨا",
+        "بوجا"
+      ],
+      "source": null,
+      "note": "Boga est produite par la SFBT, qui est aussi liée à la distribution de Coca-Cola en Tunisie."
+    },
+    {
+      "name": "Yaourt Vitalait",
+      "brand": "Vitalait",
+      "category": "Produits laitiers",
+      "boycott": false,
+      "aliases": [
+        "vitalait",
+        "فيتالي"
+      ],
+      "source": null,
+      "note": "Marque proposée comme alternative tunisienne dans l'application."
+    },
+    {
+      "name": "Yaourt Natilait",
+      "brand": "Natilait",
+      "category": "Produits laitiers",
+      "boycott": false,
+      "aliases": [
+        "natilait",
+        "ناتيلي"
+      ],
+      "source": null,
+      "note": "Marque proposée comme alternative tunisienne dans l'application."
+    },
+    {
+      "name": "Citronnade Safia",
+      "brand": "Safia",
+      "category": "Boissons",
+      "boycott": false,
+      "aliases": [
+        "safia",
+        "صافية"
+      ],
+      "source": null,
+      "note": "Marque proposée comme alternative tunisienne dans l'application."
+    }
+  ],
+  "alternatives": {
+    "Produits laitiers": [
+      {
+        "name": "Vitalait — Yaourt Ferme Nature",
+        "maker": "Centrale Laitière de Mahdia",
+        "description": "Alternative laitière locale de Mahdia, à texture ferme."
+      },
+      {
+        "name": "Natilait — Yaourt Onctueux",
+        "maker": "Natilait",
+        "description": "Format adapté aux courses familiales."
+      }
+    ],
+    "Boissons": [
+      {
+        "name": "Boga Cidre",
+        "maker": "SFBT",
+        "description": "Soda tunisien. La SFBT est aussi liée à la distribution de Coca-Cola en Tunisie."
+      },
+      {
+        "name": "Boga Lim",
+        "maker": "SFBT",
+        "description": "Saveur citron. Même remarque sur la SFBT."
+      },
+      {
+        "name": "Safia Citronnade Pétillante",
+        "maker": "Groupe Safia",
+        "description": "Produit repris de la maquette, à vérifier."
+      }
+    ]
+  }
+}
