@@ -48,7 +48,7 @@ jobs:
       - run: pip install pip-audit
       - run: pip-audit -r requirements.txt
 
-  docker:
+    docker:
     needs: [tests, secrets, code, dependances]
     runs-on: ubuntu-latest
     steps:
@@ -58,3 +58,5 @@ jobs:
       - run: curl --fail --retry 10 --retry-delay 2 --retry-all-errors http://localhost:8000/health
       - if: always()
         run: docker logs app || true
+      - run: docker save consumesafe -o image.tar
+      - run: docker run --rm -v "$PWD:/scan" ghcr.io/aquasecurity/trivy:0.69.3 image --input /scan/image.tar --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
