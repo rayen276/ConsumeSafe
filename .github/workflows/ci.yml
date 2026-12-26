@@ -47,3 +47,14 @@ jobs:
           python-version: "3.13"
       - run: pip install pip-audit
       - run: pip-audit -r requirements.txt
+
+  docker:
+    needs: [tests, secrets, code, dependances]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t consumesafe .
+      - run: docker run -d --name app -p 8000:8000 consumesafe
+      - run: curl --fail --retry 10 --retry-delay 2 --retry-all-errors http://localhost:8000/health
+      - if: always()
+        run: docker logs app || true
